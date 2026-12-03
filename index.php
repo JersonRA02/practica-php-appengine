@@ -1,14 +1,35 @@
-
 <?php
-$radio = "";
-$area = null;
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $radio = $_POST["radio"] ?? "";
-
-    if (is_numeric($radio) && $radio > 0) {
-        $area = pi() * pow($radio, 2);
+// Función para verificar si un número es perfecto
+function esPerfecto($numero) {
+    if ($numero < 2) {
+        return false;
     }
+$suma = 1;
+
+    for ($i = 2; $i * $i <= $numero; $i++) {
+        if ($numero % $i == 0) {
+            $suma += $i;
+
+            $otro = intdiv($numero, $i);
+
+            if ($otro != $i) {
+                $suma += $otro;
+            }
+        }
+    }
+
+return $suma == $numero;
+}
+
+// Buscar los primeros 5 números perfectos
+$perfectos = [];
+$numero = 2;
+
+while (count($perfectos) < 5) {
+    if (esPerfecto($numero)) {
+        $perfectos[] = $numero;
+    }
+    $numero++;
 }
 ?>
 
@@ -16,8 +37,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Área de un círculo</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Números Perfectos - PHP</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -25,44 +48,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             text-align: center;
             padding: 40px 15px;
         }
+
         .caja {
             background: white;
             padding: 30px;
             border-radius: 15px;
-            max-width: 450px;
+            max-width: 500px;
             margin: auto;
         }
-        input, button {
-            padding: 12px;
-            margin: 10px;
-            font-size: 16px;
-        }
-        button {
-            background: #218c4a;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
+
+        h1 { color: #218c4a; }
+
+        li {
+            font-size: 22px;
+            padding: 8px;
+            list-style: none;
         }
     </style>
 </head>
+
 <body>
     <div class="caja">
-        <h1>Área de un círculo</h1>
-        <p>Ingresa el radio del círculo:</p>
+        <h1>Los 5 primeros números perfectos</h1>
 
-        <form method="POST">
-            <input type="number" name="radio"
-                   step="any" min="0.000001" required
-                   placeholder="Ejemplo: 5">
-            <button type="submit">Calcular</button>
-        </form>
+        <p>Un número perfecto es igual a la suma
+        de sus divisores propios positivos.</p>
 
-        <?php if ($area !== null): ?>
-            <h2>Resultado:</h2>
-            <p>Radio: <?= htmlspecialchars((string)$radio, ENT_QUOTES, 'UTF-8') ?></p>
-            <h2>Área: <?= round($area, 2) ?> unidades²</h2>
-        <?php endif; ?>
+        <h2>Resultados:</h2>
+
+        <?php foreach ($perfectos as $perfecto): ?>
+            <li><?= $perfecto ?></li>
+        <?php endforeach; ?>
     </div>
 </body>
 </html>
