@@ -1,35 +1,28 @@
+
 <?php
-// Función para verificar si un número es perfecto
-function esPerfecto($numero) {
-    if ($numero < 2) {
-        return false;
-    }
-$suma = 1;
+// Verificar si un número es primo
+function esPrimo($n) {
+    if ($n < 2) return false;
 
-    for ($i = 2; $i * $i <= $numero; $i++) {
-        if ($numero % $i == 0) {
-            $suma += $i;
-
-            $otro = intdiv($numero, $i);
-
-            if ($otro != $i) {
-                $suma += $otro;
-            }
+    for ($i = 2; $i * $i <= $n; $i++) {
+        if ($n % $i == 0) {
+            return false;
         }
     }
- 
-return $suma == $numero;
+
+    return true;
 }
 
-// Buscar los primeros 5 números perfectos
+// Calcular los 5 primeros números perfectos
 $perfectos = [];
-$numero = 2;
 
-while (count($perfectos) < 5) {
-    if (esPerfecto($numero)) {
-        $perfectos[] = $numero;
+for ($p = 2; count($perfectos) < 5; $p++) {
+    $mersenne = (2 ** $p) - 1;
+
+    if (esPrimo($mersenne)) {
+        $perfecto = (2 ** ($p - 1)) * $mersenne;
+        $perfectos[] = $perfecto;
     }
-    $numero++;
 }
 ?>
 
@@ -39,8 +32,7 @@ while (count($perfectos) < 5) {
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
-    <title>Números Perfectos - PHP</title>
-
+    <title>Números Perfectos en PHP</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -48,37 +40,32 @@ while (count($perfectos) < 5) {
             text-align: center;
             padding: 40px 15px;
         }
-
         .caja {
             background: white;
-            padding: 30px;
-            border-radius: 15px;
             max-width: 500px;
             margin: auto;
+            padding: 30px;
+            border-radius: 15px;
         }
-
         h1 { color: #218c4a; }
-
         li {
-            font-size: 22px;
-            padding: 8px;
             list-style: none;
+            font-size: 23px;
+            padding: 10px;
         }
     </style>
 </head>
-
 <body>
     <div class="caja">
         <h1>Los 5 primeros números perfectos</h1>
-
-        <p>Un número perfecto es igual a la suma
-        de sus divisores propios positivos.</p>
+        <p>Calculados mediante PHP</p>
 
         <h2>Resultados:</h2>
-
-        <?php foreach ($perfectos as $perfecto): ?>
-            <li><?= $perfecto ?></li>
-        <?php endforeach; ?>
+        <ul>
+            <?php foreach ($perfectos as $numero): ?>
+                <li><?= $numero ?></li>
+            <?php endforeach; ?>
+        </ul>
     </div>
 </body>
 </html>
