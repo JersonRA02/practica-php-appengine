@@ -1,38 +1,68 @@
+
 <?php
-$numero = filter_input(INPUT_GET, 'numero', FILTER_VALIDATE_INT);
-if ($numero === false || $numero === null || $numero < 1 || $numero > 100) {
-    $numero = 5;
+$radio = "";
+$area = null;
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $radio = $_POST["radio"] ?? "";
+
+    if (is_numeric($radio) && $radio > 0) {
+        $area = pi() * pow($radio, 2);
+    }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Práctica PHP - Tabla de multiplicar</title>
+    <title>Área de un círculo</title>
     <style>
-        body { font-family: Arial, sans-serif; background: #eef5e7; color: #183122; margin: 0; padding: 32px 16px; }
-        main { max-width: 580px; margin: auto; background: white; padding: 28px; border-radius: 14px; box-shadow: 0 5px 22px #0001; }
-        h1 { margin-top: 0; } form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-        input { width: 90px; padding: 9px; } button { padding: 10px 16px; background: #276744; color: white; border: 0; border-radius: 6px; cursor: pointer; }
-        li { padding: 5px 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #d9f0d0;
+            text-align: center;
+            padding: 40px 15px;
+        }
+        .caja {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 450px;
+            margin: auto;
+        }
+        input, button {
+            padding: 12px;
+            margin: 10px;
+            font-size: 16px;
+        }
+        button {
+            background: #218c4a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
-<main>
-    <h1>Tabla de multiplicar</h1>
-    <p>Ejercicio básico de PHP para Google App Engine.</p>
-    <form method="get">
-        <label for="numero">Número (1 al 100):</label>
-        <input id="numero" type="number" name="numero" min="1" max="100" required value="<?= $numero ?>">
-        <button type="submit">Calcular</button>
-    </form>
-    <h2>Tabla del <?= $numero ?></h2>
-    <ol>
-        <?php for ($i = 1; $i <= 10; $i++): ?>
-            <li><?= $numero ?> × <?= $i ?> = <?= $numero * $i ?></li>
-        <?php endfor; ?>
-    </ol>
-</main>
+    <div class="caja">
+        <h1>Área de un círculo</h1>
+        <p>Ingresa el radio del círculo:</p>
+
+        <form method="POST">
+            <input type="number" name="radio"
+                   step="any" min="0.000001" required
+                   placeholder="Ejemplo: 5">
+            <button type="submit">Calcular</button>
+        </form>
+
+        <?php if ($area !== null): ?>
+            <h2>Resultado:</h2>
+            <p>Radio: <?= htmlspecialchars((string)$radio, ENT_QUOTES, 'UTF-8') ?></p>
+            <h2>Área: <?= round($area, 2) ?> unidades²</h2>
+        <?php endif; ?>
+    </div>
 </body>
 </html>
