@@ -17,7 +17,7 @@ $suma = 1;
             }
         }
     }
-
+ 
 return $suma == $numero;
 }
 
